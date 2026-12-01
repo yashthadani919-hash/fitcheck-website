@@ -37,9 +37,20 @@ Fit-Check is built solo, out of Berlin — replies may take a day or two.
 `,
   '/privacy.html': `# Privacy, in plain English
 
-- Meal photos & descriptions are sent to Anthropic (the company behind Claude) to read the food and estimate macros. The photo itself is not kept — only the numbers it returns.
-- By default, everything stays on your device. There's no account and no server involved beyond that one analysis request.
-- If you create or join a shared household (via a code), your meals and profiles are stored on our server so the people you've shared with can see them. Only people with your code can access it, and you can leave anytime.
+Last updated 1 December 2026.
+
+- **The app asks before it first uses AI** on each device, and you can turn AI off in Settings. This doesn't affect Siri or Alexa.
+- **When you analyze a meal**, your photo or description, answers and portion note go through our server to Anthropic (the company behind Claude). We also send who ate, your region, saved kitchen items, and the names, goals and daily targets of everyone in your setup. Nutrition-label photos go the same way, without those details. We don't save the photos.
+- **Your coach only gets data when you ask.** Through our server, we send Anthropic your question, recent chat, and data for everyone in your setup: names, body and training goals, targets, today's meals and times, workouts, steps, latest weight and trend, plus totals from yesterday and the past week. We don't save the chat on our server. Coach notes are saved on your device.
+- **If you tap "Ask coach about this week"**, we send Anthropic the named person's name, goal, daily targets, and weekly food, workout and weight totals. This note is saved on your device.
+- **Anthropic may keep data** it receives for a limited time under its own policies.
+- **When you search for packaged food**, your search words or barcode go through our server to Open Food Facts. Searches by name may also include your country.
+- **If you don't use household sharing**, your profile and log are saved on this device, not on our server. Data is still sent when you use the features listed here.
+- **If you create or join a shared household**, we save everyone's profiles, regions, meals, workouts, weights, steps and kitchen items using our hosting and database providers (Render and Neon). Anyone with the code can see and change this data. Leaving disconnects this device but doesn't delete the shared data. Email us to ask for it to be deleted.
+- **If you connect Siri, Alexa or Apple Health**, Apple or Amazon handles what you say. Meals you log by voice go through our server to Anthropic with the meal details listed above. Synced workouts, weight and steps are saved in your shared household. Apps you use to send this data, such as Health Auto Export, have their own privacy policies.
+- **If you turn on reminders**, we save your name, notification details, time zone, logging status and remaining calories and protein. We use your browser's notification service to send reminders. Turning reminders off asks our server to delete this data.
+- **When the app loads**, our hosting provider and Google Fonts can see technical details such as your IP address.
+- **When you visit this website**, our hosting provider (Netlify), Google Fonts and our visitor counter (Umami) can see technical details such as your IP address. Umami doesn't use cookies. We use it to see page views, which site people came from and button clicks. These reports don't show us your name.
 - We don't sell your data or show ads.
 
 Contact: hello@fitcheckcoach.com
