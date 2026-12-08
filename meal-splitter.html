@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shared Meal Splitter: one pot, different calorie goals — Fit-Check</title>
+<meta name="description" content="Free calculator: split one home-cooked dish between people with different calorie goals. Enter the pot, enter everyone's targets, get grams per plate. Runs in your browser, nothing is saved.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1B3A2B">
+<link rel="canonical" href="https://fitcheckcoach.com/meal-splitter.html">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="806e5de0-33b1-4820-9b28-5f4e43789fcf"></script>
+<style>
+  .wrap{max-width:820px;}
+  .step{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--sage); margin:0 0 12px; display:block;}
+  .card h2{font-family:'Fraunces',serif; font-size:22px; color:var(--forest); margin:0 0 4px; font-weight:600;}
+  .card .hint{font-size:14px; color:var(--muted); margin:0 0 18px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px;}
+  label{display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px;}
+  label small{font-weight:400; color:var(--muted);}
+  input,select{
+    width:100%; font:inherit; font-size:16px; padding:11px 12px; border:1px solid var(--line);
+    border-radius:10px; background:var(--paper); color:var(--ink);
+  }
+  input:focus,select:focus{outline:2px solid var(--sage); outline-offset:1px; background:#fff;}
+  .person{border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; background:var(--paper);}
+  .person-head{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .dot{width:12px; height:12px; border-radius:50%; flex:none;}
+  .person-head input{flex:1; font-weight:600; background:#fff;}
+  .remove{border:none; background:none; color:var(--muted); font-size:13px; cursor:pointer; padding:6px;}
+  .remove:hover{color:var(--coral);}
+  .est-toggle{border:none; background:none; color:var(--pine); font-weight:600; font-size:13px; cursor:pointer; padding:8px 0 0;}
+  .est{display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);}
+  .est.open{display:block;}
+  .est .grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));}
+  .est-use{margin-top:12px; border:1px solid var(--forest); background:#fff; color:var(--forest); border-radius:100px; padding:9px 16px; font-weight:600; font-size:14px; cursor:pointer;}
+  .est-out{font-size:14px; color:var(--muted); margin:10px 0 0;}
+  .add{border:1px dashed var(--sage); background:none; color:var(--pine); border-radius:12px; padding:12px; width:100%; font-weight:600; font-size:15px; cursor:pointer;}
+  .add:disabled{opacity:.4; cursor:default;}
+  .results{display:none;}
+  .results.show{display:block;}
+  .bar{display:flex; height:22px; border-radius:100px; overflow:hidden; margin:6px 0 20px; background:var(--mist);}
+  .bar span{display:block; height:100%;}
+  .plates{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px;}
+  .plate{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:18px;}
+  .plate .who{display:flex; align-items:center; gap:8px; font-weight:600; margin-bottom:8px;}
+  .plate .big{font-family:'Fraunces',serif; font-size:34px; color:var(--forest); line-height:1.1; font-weight:600;}
+  .plate .sub{font-size:14px; color:var(--muted); margin-top:4px;}
+  .note{font-size:14.5px; border-radius:12px; padding:14px 16px; margin:18px 0 0;}
+  .note.warn{background:#FCF1DF; color:#6B4A12;}
+  .note.ok{background:var(--mist); color:var(--pine);}
+  .cta{background:var(--forest); color:#fff; border-radius:16px; padding:26px 28px; margin-top:20px;}
+  .cta h3{font-family:'Fraunces',serif; font-size:22px; margin:0 0 6px; font-weight:600;}
+  .cta p{color:#D7E3DA; margin:0 0 14px; font-size:15px;}
+  .cta .cta-btn{background:var(--amber); color:var(--forest);}
+  .faq h2{font-family:'Fraunces',serif; color:var(--forest); font-size:26px; margin:40px 0 14px;}
+  .faq h3{font-size:16px; margin:22px 0 6px;}
+  .faq p{color:var(--muted); font-size:15px;}
+  .tabs{display:flex; gap:6px; background:var(--mist); border-radius:100px; padding:4px; margin:10px 0 16px; width:fit-content; max-width:100%;}
+  .tab{border:none; background:none; font:inherit; font-size:14px; font-weight:600; color:var(--muted); padding:8px 16px; border-radius:100px; cursor:pointer;}
+  .tab.on{background:#fff; color:var(--forest); box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .ing{display:grid; grid-template-columns:1fr 84px 92px 32px; gap:8px; align-items:center; margin-bottom:8px;}
+  .ing input,.ing select{padding:10px; font-size:15px;}
+  .ing .x{border:none; background:none; color:var(--muted); font-size:20px; cursor:pointer; line-height:1;}
+  .ing .x:hover{color:var(--coral);}
+  .ing-info{grid-column:1 / -1; font-size:12.5px; color:var(--muted); margin:-4px 0 4px 2px; min-height:0;}
+  .ing-info.bad{color:var(--coral);}
+  .pot-total{margin:14px 0 0; padding:14px 16px; border-radius:12px; background:var(--mist); color:var(--pine); font-size:15px;}
+  .pot-total b{font-family:'Fraunces',serif; font-size:22px; color:var(--forest);}
+  .skip{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:12px; padding:14px 16px; border:1px solid var(--amber); border-radius:12px; background:#FFF8EC;}
+  .skip div{flex:1; min-width:220px; font-size:14px; color:var(--muted);}
+  .skip b{display:block; color:var(--ink); font-size:15px;}
+  .skip-btn{background:var(--forest); color:#fff; text-decoration:none; padding:10px 18px; border-radius:100px; font-weight:600; font-size:14px; white-space:nowrap;}
+  @media (max-width:520px){ .ing{grid-template-columns:1fr 70px 84px 26px;} .ing input,.ing select{padding:9px 7px; font-size:14px;} }
+  .privacy-chip{display:inline-block; font-size:12.5px; background:var(--mist); color:var(--pine); border-radius:100px; padding:5px 12px; font-weight:500; margin-bottom:26px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="brand-mark"><svg width="28" height="28" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#7C9885" stroke-width="2.5"/><circle cx="20" cy="20" r="10" fill="none" stroke="#E8A33D" stroke-width="3"/></svg></span>
+      Fit-Check
+    </a>
+    <a class="back" href="/">← Back to home</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">Free tool</span>
+    <h1>Shared Meal Splitter</h1>
+    <p class="lead">One pot, different goals. Tell us what's in the pot and what everyone needs, and we'll tell you how much goes on each plate.</p>
+    <span class="privacy-chip">🔒 Runs in your browser. Nothing is sent or saved.</span>
+
+    <!-- STEP 1: the pot -->
+    <div class="card">
+      <span class="step">Step 1</span>
+      <h2>The pot</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-mode="ing" role="tab">Add what went in</button>
+        <button type="button" class="tab" data-mode="total" role="tab">I know the calories</button>
+      </div>
+
+      <div id="modeIng">
+        <p class="hint">List the ingredients the way you used them: grams from the pack, spoons, or pieces. Raw or dry weights, before cooking. Spices and water barely count.</p>
+        <datalist id="foodList"></datalist>
+        <div id="ingRows"></div>
+        <button class="add" id="addIng" type="button">+ Add ingredient</button>
+        <div class="pot-total" id="potTotal">Add ingredients to see the total.</div>
+        <div class="skip">
+          <div>
+            <b>Don't feel like typing it all?</b>
+            <span>Fit-Check works out the pot from a photo or one sentence like "dal with 2 onions and a spoon of ghee".</span>
+          </div>
+          <a class="skip-btn" href="https://fit-check-ukc9.onrender.com" target="_blank" rel="noopener" data-umami-event="splitter-cta-photo">Try it from a photo</a>
+        </div>
+      </div>
+
+      <div id="modeTotal" hidden>
+        <p class="hint">Already counted it? Add up the calories from the packs and type the total.</p>
+        <div class="grid">
+          <div>
+            <label for="potKcal">Calories in the whole dish</label>
+            <input id="potKcal" type="number" inputmode="numeric" min="0" placeholder="e.g. 2400">
+          </div>
+          <div>
+            <label for="potProtein">Protein in the dish <small>(grams, optional)</small></label>
+            <input id="potProtein" type="number" inputmode="numeric" min="0" placeholder="e.g. 140">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:18px">
+        <div>
+          <label for="potGrams">Cooked weight <small>(grams, optional)</small></label>
+          <input id="potGrams" type="number" inputmode="numeric" min="0" placeholder="e.g. 1800">
+        </div>
+        <div>
+          <label for="mealShare">Which meal is this?</label>
+          <select id="mealShare">
+            <option value="25">Breakfast (about 25% of the day)</option>
+            <option value="35">Lunch (about 35% of the day)</option>
+            <option value="35" selected>Dinner (about 35% of the day)</option>
+            <option value="50">The main meal (about 50% of the day)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: people -->
+    <div class="card">
+      <span class="step">Step 2</span>
+      <h2>Who's eating</h2>
+      <p class="hint">Each person's daily calorie target. Don't know it? Tap "Estimate it" for a quick number. This tool is for adults: children should eat to appetite.</p>
+      <div id="people"></div>
+      <button class="add" id="addPerson" type="button">+ Add person</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="card results" id="results" aria-live="polite">
+      <span class="step">Your plates</span>
+      <h2 id="resTitle">How to split it</h2>
+      <div class="bar" id="bar"></div>
+      <div class="plates" id="plates"></div>
+      <div id="resNote"></div>
+    </div>
+
+    <div class="cta">
+      <h3>Do this automatically, every meal.</h3>
+      <p>Fit-Check works out the pot from a photo or a sentence, splits it between everyone in your home, and tracks each person's day, workouts included.</p>
+      <a class="cta-btn" href="https://fit-check-ukc9.onrender.com" target="_blank" rel="noopener" data-umami-event="splitter-cta-open-app">Try Fit-Check free</a>
+    </div>
+
+    <section class="faq">
+      <h2>How it works</h2>
+      <h3>Why not just split the pot evenly?</h3>
+      <p>Because people need different amounts. Someone losing weight might need 1,700 calories a day and someone gaining might need 2,600. Even halves leave one person short and the other over, every single meal.</p>
+      <h3>How is each share worked out?</h3>
+      <p>Each person's meal target is their daily target times the meal's share of the day (for example 35% for dinner). If the pot holds enough, everyone gets exactly their meal target and we tell you what's left over. If it doesn't, everyone's portion shrinks by the same percentage, so the split stays fair.</p>
+      <h3>How do I get the calories of the whole dish?</h3>
+      <p>List what went in under "Add what went in" and the page adds it up from about 120 common ingredients, from rice and dal to Quark and olive oil. Use the raw or dry amounts from the packs. Oil counts more than people think: one tablespoon is about 120 calories. Then weigh the cooked food, because cooking changes the weight (water evaporates, rice and pasta soak it up) while the calories stay the same. The numbers are averages from standard food tables, close enough for portioning. If you'd rather not type, Fit-Check can work the pot out from a photo.</p>
+      <h3>No kitchen scale?</h3>
+      <p>Leave the weight empty. You'll get each person's share of the pot as a fraction, like "about 2/5 of the pot", which is easy to eyeball with a ladle.</p>
+      <h3>Where does the estimate come from?</h3>
+      <p>The "Estimate it" button uses the Mifflin-St Jeor equation, a standard formula for daily energy needs, adjusted for activity and goal. It's a starting point, not medical advice. If you have a health condition, ask a doctor or dietitian.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>FIT-CHECK © 2026 — YOUR WHOLE HEALTH, ONE APP</p>
+    <div class="links">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<template id="personTpl">
+  <div class="person">
+    <div class="person-head">
+      <span class="dot"></span>
+      <input class="p-name" type="text" maxlength="24" aria-label="Name">
+      <button class="remove" type="button">Remove</button>
+    </div>
+    <label>Daily calorie target</label>
+    <input class="p-kcal" type="number" inputmode="numeric" min="0" placeholder="e.g. 2000">
+    <button class="est-toggle" type="button">Don't know? Estimate it</button>
+    <div class="est">
+      <div class="grid">
+        <div><label>Sex</label><select class="e-sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+        <div><label>Age</label><input class="e-age" type="number" inputmode="numeric" min="18" max="100" placeholder="30"></div>
+        <div><label>Height (cm)</label><input class="e-h" type="number" inputmode="numeric" placeholder="175"></div>
+        <div><label>Weight (kg)</label><input class="e-w" type="number" inputmode="numeric" placeholder="75"></div>
+        <div><label>Activity</label><select class="e-act">
+          <option value="1.2">Mostly sitting</option>
+          <option value="1.375" selected>Light (1-3 workouts/week)</option>
+          <option value="1.55">Active (3-5 workouts/week)</option>
+          <option value="1.725">Very active (6-7/week)</option>
+        </select></div>
+        <div><label>Goal</label><select class="e-goal">
+          <option value="-500">Lose weight</option>
+          <option value="0" selected>Stay the same</option>
+          <option value="300">Gain weight</option>
+        </select></div>
+      </div>
+      <p class="est-out"></p>
+      <button class="est-use" type="button">Use this number</button>
+    </div>
+  </div>
+</template>
+
+<script>
+/* Common ingredients, per 100 g raw/dry unless the name says otherwise.
+   [name, kcal, protein g, grams per tbsp (0 = none), grams per piece (0 = none), piece label, liquid]
+   Values are rounded averages from standard food tables (USDA / BLS); good enough for portioning, not lab-exact. */
+var FOODS = [
+  // Grains, bread, potatoes
+  ['Rice, dry (basmati / white)',360,7,12,0,'',0],
+  ['Rice, cooked',130,2.7,15,0,'',0],
+  ['Brown rice, dry',365,7.5,12,0,'',0],
+  ['Pasta, dry',357,12.5,0,0,'',0],
+  ['Pasta, cooked',158,5.8,0,0,'',0],
+  ['Egg noodles, dry',384,14,0,0,'',0],
+  ['Rice noodles, dry',364,6,0,0,'',0],
+  ['Gnocchi',150,3.5,0,0,'',0],
+  ['Couscous, dry',376,12.8,12,0,'',0],
+  ['Bulgur, dry',342,12.3,12,0,'',0],
+  ['Quinoa, dry',368,14,12,0,'',0],
+  ['Oats',379,13,6,0,'',0],
+  ['Poha (flattened rice), dry',350,6.5,6,0,'',0],
+  ['Wheat flour, wholemeal (atta)',340,13,8,0,'',0],
+  ['Wheat flour, white (maida)',364,10,8,0,'',0],
+  ['Gram flour (besan)',387,22,8,0,'',0],
+  ['Semolina (sooji / rava)',360,12.7,10,0,'',0],
+  ['Cornflour / starch',381,0.3,8,0,'',0],
+  ['Breadcrumbs',395,13,7,0,'',0],
+  ['Bread, white',265,9,0,30,'slice',0],
+  ['Bread, wholegrain',250,10,0,40,'slice',0],
+  ['Tortilla wrap',300,8,0,60,'wrap',0],
+  ['Roti / chapati',297,11,0,40,'roti',0],
+  ['Naan',290,9,0,90,'naan',0],
+  ['Potato',77,2,0,170,'piece',0],
+  ['Sweet potato',86,1.6,0,150,'piece',0],
+  // Pulses, soy
+  ['Red lentils (masoor dal), dry',358,24,12,0,'',0],
+  ['Yellow lentils (toor / moong dal), dry',350,23,12,0,'',0],
+  ['Lentils, cooked or canned',116,9,15,0,'',0],
+  ['Chickpeas (chana), dry',364,19,12,0,'',0],
+  ['Chickpeas, canned (drained)',139,7,15,0,'',0],
+  ['Kidney beans (rajma), dry',333,24,12,0,'',0],
+  ['Beans, canned (drained)',127,8.7,15,0,'',0],
+  ['Soya chunks, dry',345,52,0,0,'',0],
+  ['Tofu, firm',144,17,0,0,'',0],
+  ['Tempeh',192,20,0,0,'',0],
+  ['Peas, frozen',81,5.4,10,0,'',0],
+  // Meat, fish, eggs
+  ['Chicken breast',120,22.5,0,0,'',0],
+  ['Chicken thigh, boneless skinless',121,19.7,0,0,'',0],
+  ['Chicken with skin (whole / legs)',215,18.6,0,0,'',0],
+  ['Turkey breast',110,24,0,0,'',0],
+  ['Beef mince (20% fat)',254,17.2,0,0,'',0],
+  ['Beef mince, lean (5% fat)',137,21.4,0,0,'',0],
+  ['Beef steak / stewing beef',160,21,0,0,'',0],
+  ['Pork mince',263,16.9,0,0,'',0],
+  ['Pork loin / chop',143,21,0,0,'',0],
+  ['Lamb / mutton',234,17,0,0,'',0],
+  ['Bacon',417,13,0,0,'',0],
+  ['Sausage (bratwurst)',297,12,0,100,'sausage',0],
+  ['Salmon',208,20,0,0,'',0],
+  ['White fish (cod, pollock)',82,18,0,0,'',0],
+  ['Prawns / shrimp',85,20,0,0,'',0],
+  ['Tuna, canned in water (drained)',116,26,0,0,'',0],
+  ['Egg',143,12.6,0,50,'egg',0],
+  // Dairy
+  ['Paneer',265,18,0,0,'',0],
+  ['Milk, whole',64,3.3,15,0,'',1],
+  ['Milk, semi-skimmed (1.5%)',47,3.4,15,0,'',1],
+  ['Yoghurt, plain (3.5%)',66,3.8,15,0,'',0],
+  ['Greek yoghurt (10%)',133,5,15,0,'',0],
+  ['Quark, low fat (Magerquark)',67,12,15,0,'',0],
+  ['Cream (30%, Sahne)',292,2.4,15,0,'',1],
+  ['Sour cream / Schmand',198,2.4,15,0,'',0],
+  ['Creme fraiche',300,2.4,15,0,'',0],
+  ['Cream cheese',250,5.5,15,0,'',0],
+  ['Butter',717,0.9,14,0,'',0],
+  ['Ghee',900,0,13,0,'',0],
+  ['Cheese, hard (Gouda, Cheddar)',380,25,0,0,'',0],
+  ['Mozzarella',250,18,0,125,'ball',0],
+  ['Parmesan',392,36,5,0,'',0],
+  ['Feta',264,14,0,0,'',0],
+  ['Halloumi',321,21,0,0,'',0],
+  ['Coconut milk, canned',197,2,15,0,'',1],
+  // Oils
+  ['Olive oil',884,0,14,0,'',1],
+  ['Sunflower / rapeseed / vegetable oil',884,0,14,0,'',1],
+  ['Coconut oil',862,0,14,0,'',0],
+  // Vegetables
+  ['Onion',40,1.1,0,110,'piece',0],
+  ['Garlic',149,6.4,0,4,'clove',0],
+  ['Ginger',80,1.8,6,0,'',0],
+  ['Green chilli',40,2,0,5,'chilli',0],
+  ['Tomato',18,0.9,0,120,'piece',0],
+  ['Tomatoes, canned',24,1.1,0,400,'can',0],
+  ['Passata',28,1.3,15,0,'',1],
+  ['Tomato paste',82,4.3,16,0,'',0],
+  ['Bell pepper',26,1,0,150,'piece',0],
+  ['Carrot',41,0.9,0,60,'piece',0],
+  ['Courgette / zucchini',17,1.2,0,200,'piece',0],
+  ['Aubergine / eggplant',25,1,0,300,'piece',0],
+  ['Broccoli',34,2.8,0,0,'',0],
+  ['Cauliflower',25,1.9,0,0,'',0],
+  ['Spinach',23,2.9,0,0,'',0],
+  ['Kale',43,3,0,0,'',0],
+  ['Mushrooms',22,3.1,0,0,'',0],
+  ['Cabbage',25,1.3,0,0,'',0],
+  ['Green beans',31,1.8,0,0,'',0],
+  ['Okra (bhindi)',33,1.9,0,0,'',0],
+  ['Sweetcorn, canned (drained)',81,2.6,15,0,'',0],
+  ['Leek',61,1.5,0,0,'',0],
+  ['Celery',16,0.7,0,0,'',0],
+  ['Pumpkin',26,1,0,0,'',0],
+  ['Cucumber',15,0.7,0,0,'',0],
+  ['Lettuce / salad leaves',15,1.4,0,0,'',0],
+  // Nuts, seeds, sauces, other
+  ['Peanuts',567,26,9,0,'',0],
+  ['Peanut butter',588,25,16,0,'',0],
+  ['Cashews',553,18,9,0,'',0],
+  ['Almonds',579,21,9,0,'',0],
+  ['Walnuts',654,15,8,0,'',0],
+  ['Sesame seeds',573,17.7,9,0,'',0],
+  ['Tahini',595,17,15,0,'',0],
+  ['Hummus',166,8,15,0,'',0],
+  ['Sugar',387,0,12.5,0,'',0],
+  ['Honey',304,0.3,21,0,'',0],
+  ['Soy sauce',53,8,16,0,'',1],
+  ['Ketchup',101,1,17,0,'',0],
+  ['Mayonnaise',680,1,14,0,'',0],
+  ['Pesto (jar)',460,5,16,0,'',0],
+  ['Curry paste',130,2,16,0,'',0],
+  ['Stock / broth',7,1,15,0,'',1],
+  ['Spices / masala (any)',300,12,6,0,'',0],
+  ['Water',0,0,15,0,'',1]
+];
+(function(){
+  var COLORS = ['#234F38','#E8A33D','#D9694F','#7C9885','#4A6FA5','#9B6A9E'];
+  var MAX = 6;
+  var peopleEl = document.getElementById('people');
+  var tpl = document.getElementById('personTpl');
+  var addBtn = document.getElementById('addPerson');
+  var tracked = false;
+
+  function num(el){ var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function round(n, step){ return Math.round(n / step) * step; }
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+
+  /* ---------- Ingredient list ---------- */
+  var mode = 'ing';
+  var ingRows = document.getElementById('ingRows');
+  var foodList = document.getElementById('foodList');
+  var byName = {};
+  FOODS.forEach(function(f){
+    byName[f[0].toLowerCase()] = f;
+    var o = document.createElement('option'); o.value = f[0]; foodList.appendChild(o);
+  });
+
+  function findFood(text){
+    var t = text.trim().toLowerCase();
+    if (!t) return null;
+    if (byName[t]) return byName[t];
+    // Loose match: every typed word appears in the name (so "masoor" or "chicken breast" work)
+    var words = t.split(/\s+/), hits = FOODS.filter(function(f){
+      var n = f[0].toLowerCase();
+      return words.every(function(w){ return n.indexOf(w) !== -1; });
+    });
+    hits.sort(function(a, b){ return (a[0].toLowerCase().indexOf(t) === 0 ? 0 : 1) - (b[0].toLowerCase().indexOf(t) === 0 ? 0 : 1); });
+    return hits.length ? hits[0] : null;
+  }
+
+  function unitsFor(f){
+    var u = [['g','g']];
+    if (f && f[6]) u.push(['ml','ml']);
+    if (f && f[3]) { u.push(['tbsp','tbsp']); u.push(['tsp','tsp']); }
+    if (f && f[4]) u.push(['piece', f[5] || 'piece']);
+    return u;
+  }
+
+  function gramsOf(f, amount, unit){
+    if (unit === 'tbsp') return amount * f[3];
+    if (unit === 'tsp') return amount * f[3] / 3;
+    if (unit === 'piece') return amount * f[4];
+    return amount; // g, or ml (close enough for kitchen liquids)
+  }
+
+  function addIng(name, amount, unit){
+    var row = document.createElement('div'); row.className = 'ing';
+    var food = document.createElement('input'); food.type = 'text'; food.setAttribute('list','foodList');
+    food.placeholder = 'Ingredient, e.g. onion'; food.setAttribute('aria-label','Ingredient');
+    var amt = document.createElement('input'); amt.type = 'number'; amt.inputMode = 'decimal'; amt.min = '0'; amt.step = 'any';
+    amt.placeholder = 'Amount'; amt.setAttribute('aria-label','Amount');
+    var sel = document.createElement('select'); sel.setAttribute('aria-label','Unit');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label','Remove ingredient');
+    var info = document.createElement('div'); info.className = 'ing-info';
+    row.appendChild(food); row.appendChild(amt); row.appendChild(sel); row.appendChild(x); row.appendChild(info);
+
+    function setUnits(){
+      var f = findFood(food.value), keep = sel.value, opts = unitsFor(f);
+      sel.textContent = '';
+      opts.forEach(function(u){ var o = document.createElement('option'); o.value = u[0]; o.textContent = u[1]; sel.appendChild(o); });
+      var values = opts.map(function(u){ return u[0]; });
+      if (values.indexOf(keep) !== -1) sel.value = keep;
+      else if (f && f[4] && !amt.value) sel.value = 'piece';
+    }
+    food.addEventListener('input', setUnits);
+    food.addEventListener('change', setUnits);
+    x.addEventListener('click', function(){ row.remove(); if (!ingRows.children.length) addIng(); calc(); });
+
+    if (name) food.value = name;
+    setUnits();
+    if (unit) sel.value = unit;
+    if (amount) amt.value = amount;
+    ingRows.appendChild(row);
+    return row;
+  }
+
+  function ingredientPot(){
+    var kcal = 0, prot = 0, grams = 0, unknown = 0, counted = 0;
+    ingRows.querySelectorAll('.ing').forEach(function(row){
+      var inputs = row.querySelectorAll('input'), sel = row.querySelector('select'), info = row.querySelector('.ing-info');
+      var text = inputs[0].value, amount = parseFloat(inputs[1].value);
+      var f = findFood(text);
+      info.className = 'ing-info'; info.textContent = '';
+      if (!text.trim()) return;
+      if (!f){ unknown++; info.className = 'ing-info bad'; info.textContent = 'Not in our list. Pick the closest match from the suggestions, or use "I know the calories".'; return; }
+      if (!(amount > 0)) { info.textContent = f[0] + ': add an amount'; return; }
+      var g = gramsOf(f, amount, sel.value);
+      var k = g * f[1] / 100, p = g * f[2] / 100;
+      kcal += k; prot += p; grams += g; counted++;
+      info.textContent = f[0] + ' · ' + fmt(g) + ' g · ' + fmt(k) + ' kcal';
+    });
+    var box = document.getElementById('potTotal'); box.textContent = '';
+    if (counted){
+      var b = document.createElement('b'); b.textContent = fmt(kcal) + ' kcal';
+      box.appendChild(b);
+      box.appendChild(document.createTextNode(' in the pot · ' + fmt(prot) + ' g protein · raw ingredients weigh ' + fmt(grams) + ' g. Cooking changes the weight, so weigh the cooked dish below for exact grams per plate.'));
+    } else {
+      box.textContent = 'Add ingredients to see the total.';
+    }
+    return { kcal: kcal, protein: prot };
+  }
+
+  document.getElementById('addIng').addEventListener('click', function(){ addIng().querySelector('input').focus(); });
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      mode = t.dataset.mode;
+      document.querySelectorAll('.tab').forEach(function(o){ o.classList.toggle('on', o === t); });
+      document.getElementById('modeIng').hidden = mode !== 'ing';
+      document.getElementById('modeTotal').hidden = mode !== 'total';
+      calc();
+    });
+  });
+
+  // Nearest simple fraction (denominator 2-8) for people without a scale
+  function fraction(x){
+    var best = null;
+    for (var d = 2; d <= 8; d++){
+      var n = Math.round(x * d);
+      if (n < 1) continue;
+      var err = Math.abs(n / d - x);
+      if (!best || err < best.err - 1e-9) best = {n:n, d:d, err:err};
+    }
+    if (!best) return 'a small spoonful';
+    if (best.n === best.d) return 'the whole pot';
+    return 'about ' + best.n + '/' + best.d + ' of the pot';
+  }
+
+  function estimate(card){
+    var sex = card.querySelector('.e-sex').value;
+    var age = num(card.querySelector('.e-age'));
+    var h = num(card.querySelector('.e-h'));
+    var w = num(card.querySelector('.e-w'));
+    var act = parseFloat(card.querySelector('.e-act').value);
+    var goal = parseFloat(card.querySelector('.e-goal').value);
+    if (!age || !h || !w) return 0;
+    if (age < 18) return -1;
+    var bmr = 10 * w + 6.25 * h - 5 * age + (sex === 'm' ? 5 : -161);
+    var kcal = bmr * act + goal;
+    var floor = sex === 'm' ? 1500 : 1200;
+    return round(Math.max(kcal, floor), 10);
+  }
+
+  function refreshColors(){
+    var cards = peopleEl.querySelectorAll('.person');
+    cards.forEach(function(c, i){
+      c.querySelector('.dot').style.background = COLORS[i];
+      c.dataset.color = COLORS[i];
+      c.querySelector('.remove').style.visibility = cards.length > 1 ? 'visible' : 'hidden';
+    });
+    addBtn.disabled = cards.length >= MAX;
+  }
+
+  function addPerson(name, kcal){
+    var node = tpl.content.firstElementChild.cloneNode(true);
+    var n = peopleEl.querySelectorAll('.person').length + 1;
+    node.querySelector('.p-name').value = name || ('Person ' + n);
+    if (kcal) node.querySelector('.p-kcal').value = kcal;
+    var est = node.querySelector('.est');
+    node.querySelector('.est-toggle').addEventListener('click', function(){ est.classList.toggle('open'); });
+    est.addEventListener('input', function(){
+      var k = estimate(node), out = node.querySelector('.est-out');
+      out.textContent = k === -1 ? 'This estimate is for adults (18+).' : k ? 'About ' + fmt(k) + ' calories a day.' : '';
+    });
+    node.querySelector('.est-use').addEventListener('click', function(){
+      var k = estimate(node);
+      if (k > 0){ node.querySelector('.p-kcal').value = k; est.classList.remove('open'); calc(); }
+    });
+    node.querySelector('.remove').addEventListener('click', function(){ node.remove(); refreshColors(); calc(); });
+    peopleEl.appendChild(node);
+    refreshColors();
+  }
+
+  function calc(){
+    var res = document.getElementById('results');
+    var potKcal, potP;
+    if (mode === 'ing'){ var ip = ingredientPot(); potKcal = ip.kcal; potP = ip.protein; }
+    else { potKcal = num(document.getElementById('potKcal')); potP = num(document.getElementById('potProtein')); }
+    var potG = num(document.getElementById('potGrams'));
+    var share = parseFloat(document.getElementById('mealShare').value) / 100;
+
+    var people = [];
+    peopleEl.querySelectorAll('.person').forEach(function(c){
+      var k = num(c.querySelector('.p-kcal'));
+      if (k) people.push({ name: c.querySelector('.p-name').value.trim() || 'Someone', daily: k, color: c.dataset.color });
+    });
+    if (!potKcal || !people.length){ res.classList.remove('show'); return; }
+
+    var totalWant = 0;
+    people.forEach(function(p){ p.want = p.daily * share; totalWant += p.want; });
+    var scale = totalWant > potKcal ? potKcal / totalWant : 1;
+    var used = 0;
+    people.forEach(function(p){ p.kcal = p.want * scale; p.frac = p.kcal / potKcal; used += p.kcal; });
+    var leftFrac = Math.max(0, 1 - used / potKcal);
+
+    // Bar
+    var bar = document.getElementById('bar'); bar.textContent = '';
+    people.forEach(function(p){
+      var s = document.createElement('span'); s.style.width = (p.frac * 100) + '%'; s.style.background = p.color; bar.appendChild(s);
+    });
+
+    // Plates
+    var plates = document.getElementById('plates'); plates.textContent = '';
+    people.forEach(function(p){
+      var d = document.createElement('div'); d.className = 'plate';
+      var who = document.createElement('div'); who.className = 'who';
+      var dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = p.color;
+      var nm = document.createElement('span'); nm.textContent = p.name;
+      who.appendChild(dot); who.appendChild(nm);
+      var big = document.createElement('div'); big.className = 'big';
+      big.textContent = potG ? fmt(round(potG * p.frac, 5)) + ' g' : fraction(p.frac).replace('about ', '≈ ');
+      var sub = document.createElement('div'); sub.className = 'sub';
+      var bits = [fmt(p.kcal) + ' kcal'];
+      if (potP) bits.push(fmt(potP * p.frac) + ' g protein');
+      bits.push(Math.round(p.frac * 100) + '% of the pot');
+      if (potG) bits.push(fraction(p.frac));
+      sub.textContent = bits.join(' · ');
+      d.appendChild(who); d.appendChild(big); d.appendChild(sub);
+      plates.appendChild(d);
+    });
+
+    // Note
+    var note = document.getElementById('resNote'); note.textContent = '';
+    var n = document.createElement('p');
+    if (scale < 1){
+      n.className = 'note warn';
+      n.textContent = 'The pot is a bit small: it covers ' + Math.round(scale * 100) + '% of what everyone needs for this meal (' + fmt(totalWant - potKcal) + ' kcal short in total). Everyone gets the same percentage. Add a side like bread, yoghurt or fruit to make up the rest.';
+    } else if (leftFrac > 0.03){
+      n.className = 'note ok';
+      var left = potG ? fmt(round(potG * leftFrac, 5)) + ' g' : fraction(leftFrac);
+      n.textContent = 'Everyone gets their full meal target, and ' + left + ' (' + fmt(potKcal * leftFrac) + ' kcal) is left over. Box it for tomorrow\'s lunch.';
+    } else {
+      n.className = 'note ok';
+      n.textContent = 'The pot fits everyone\'s meal target almost exactly.';
+    }
+    note.appendChild(n);
+    res.classList.add('show');
+
+    if (!tracked && window.umami){ tracked = true; try { umami.track('splitter-calculated', { people: people.length }); } catch(e){} }
+  }
+
+  addBtn.addEventListener('click', function(){ addPerson(); });
+  document.querySelector('main').addEventListener('input', calc);
+  document.querySelector('main').addEventListener('change', calc);
+  addIng(); addIng(); addIng();
+  addPerson('Person 1'); addPerson('Person 2');
+})();
+</script>
+</body>
+</html>
