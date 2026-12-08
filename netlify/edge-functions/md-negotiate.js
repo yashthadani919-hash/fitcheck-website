@@ -37,7 +37,7 @@ Fit-Check is built solo, out of Berlin — replies may take a day or two.
 `,
   '/privacy.html': `# Privacy, in plain English
 
-Last updated 1 December 2026.
+Last updated 8 December 2026.
 
 - **The app asks before it first uses AI** on each device, and you can turn AI off in Settings. This doesn't affect Siri or Alexa.
 - **When you analyze a meal**, your photo or description, answers and portion note go through our server to Anthropic (the company behind Claude). We also send who ate, your region, saved kitchen items, and the names, goals and daily targets of everyone in your setup. Nutrition-label photos go the same way, without those details. We don't save the photos.
@@ -49,6 +49,7 @@ Last updated 1 December 2026.
 - **If you create or join a shared household**, we save everyone's profiles, regions, meals, workouts, weights, steps, kitchen items and week plans (planned workouts and meals, finished plan workouts and shopping ticks) using our hosting and database providers (Render and Neon). Anyone with the code can see and change this data. Leaving disconnects this device but doesn't delete the shared data. Email us to ask for it to be deleted.
 - **If you connect Siri, Alexa or Apple Health**, Apple or Amazon handles what you say. Meals you log by voice go through our server to Anthropic with the meal details listed above. Synced workouts, weight and steps are saved in your shared household. Apps you use to send this data, such as Health Auto Export, have their own privacy policies.
 - **If you turn on reminders**, we save your name, notification details, time zone, logging status and remaining calories and protein. We use your browser's notification service to send reminders. Turning reminders off asks our server to delete this data.
+- **If you send feedback**, we save your message, any screenshot you add, the email you give for a reply, the screen you were on, your type of phone and the app version. We send it to the Fit-Check team by email (through Resend) and Telegram. Your household code and logs are not included.
 - **When the app loads**, our hosting provider and Google Fonts can see technical details such as your IP address.
 - **When you visit this website**, our hosting provider (Netlify), Google Fonts and our visitor counter (Umami) can see technical details such as your IP address. Umami doesn't use cookies. We use it to see page views, which site people came from and button clicks. These reports don't show us your name.
 - We don't sell your data or show ads.
