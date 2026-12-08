@@ -492,12 +492,12 @@ var FOODS = [
   // Nearest simple fraction (denominator 2-8) for people without a scale
   function fraction(x){
     var best = null;
-    for (var d = 2; d <= 8; d++){
+    [2,3,4,5,6,8].forEach(function(d){
       var n = Math.round(x * d);
-      if (n < 1) continue;
+      if (n < 1) return;
       var err = Math.abs(n / d - x);
       if (!best || err < best.err - 1e-9) best = {n:n, d:d, err:err};
-    }
+    });
     if (!best) return 'a small spoonful';
     if (best.n === best.d) return 'the whole pot';
     return 'about ' + best.n + '/' + best.d + ' of the pot';
