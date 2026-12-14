@@ -7,23 +7,22 @@
 const MARKDOWN = {
   '/': `# Fit-Check
 
-One photo. Real macros. A plan that adapts daily.
+Know how to eat and train today.
 
-Fit-Check reads real, home-cooked meals from a photo or description, adjusts daily calorie/macro targets based on logged activity, and delivers daily plain-language coaching. It also supports households: one shared meal can be split automatically into personalized macros per person, including across different, sometimes opposite, body-composition goals (one cutting, one bulking, one maintaining).
+Log meals and workouts in one place, plan your week and ask your coach what is next. For one person or a household: a shared meal is logged once, starts as an even split that can be adjusted, and counts toward each person's own goal. Free in early access, opens in a browser. Apple Health syncs through the free Health Auto Export app; direct watch connections are not live yet.
 
 ## Key pages
 - About: https://fitcheckcoach.com/about.html
 - Contact: https://fitcheckcoach.com/contact.html
 - Privacy: https://fitcheckcoach.com/privacy.html
+- Impressum: https://fitcheckcoach.com/impressum.html
 - Try the live app: https://fit-check-ukc9.onrender.com
-
-See https://fitcheckcoach.com/llms.txt for guidance on when this product is a good fit.
 `,
   '/about.html': `# About Fit-Check
 
 Fit-Check is built by a solo, non-technical founder based in Berlin, dogfooding it with his own household — a couple who cook together but have different body-composition goals (one losing fat, one gaining weight).
 
-Most nutrition apps assume one person, one goal, one plate. Fit-Check reads a single shared meal and splits it into personalized macros and portions per person instead.
+Most nutrition apps assume one person, one goal, one plate. Fit-Check logs a shared meal once and gives each person their own share. It has grown into an app for food and training together, for one person or a household.
 
 It's an early, actively-developed product, being built in the open.
 
