@@ -6,7 +6,7 @@
 <title>Shared Meal Splitter: one pot, different calorie goals — Fit-Check</title>
 <meta name="description" content="Free calculator: split one home-cooked dish between people with different calorie goals. Enter the pot, enter everyone's targets, get grams per plate. Runs in your browser, nothing is saved.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#1B3A2B">
+<meta name="theme-color" content="#1d1930">
 <link rel="canonical" href="https://fitcheckcoach.com/meal-splitter.html">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
@@ -52,11 +52,11 @@
   .plate .big{font-family:'Fraunces',serif; font-size:34px; color:var(--forest); line-height:1.1; font-weight:600;}
   .plate .sub{font-size:14px; color:var(--muted); margin-top:4px;}
   .note{font-size:14.5px; border-radius:12px; padding:14px 16px; margin:18px 0 0;}
-  .note.warn{background:#FCF1DF; color:#6B4A12;}
+  .note.warn{background:#faf7f4; color:#e07a5f;}
   .note.ok{background:var(--mist); color:var(--pine);}
   .cta{background:var(--forest); color:#fff; border-radius:16px; padding:26px 28px; margin-top:20px;}
   .cta h3{font-family:'Fraunces',serif; font-size:22px; margin:0 0 6px; font-weight:600;}
-  .cta p{color:#D7E3DA; margin:0 0 14px; font-size:15px;}
+  .cta p{color:#faf7f4; margin:0 0 14px; font-size:15px;}
   .cta .cta-btn{background:var(--amber); color:var(--forest);}
   .faq h2{font-family:'Fraunces',serif; color:var(--forest); font-size:26px; margin:40px 0 14px;}
   .faq h3{font-size:16px; margin:22px 0 6px;}
@@ -72,7 +72,7 @@
   .ing-info.bad{color:var(--coral);}
   .pot-total{margin:14px 0 0; padding:14px 16px; border-radius:12px; background:var(--mist); color:var(--pine); font-size:15px;}
   .pot-total b{font-family:'Fraunces',serif; font-size:22px; color:var(--forest);}
-  .skip{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:12px; padding:14px 16px; border:1px solid var(--amber); border-radius:12px; background:#FFF8EC;}
+  .skip{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:12px; padding:14px 16px; border:1px solid var(--amber); border-radius:12px; background:#ffffff;}
   .skip div{flex:1; min-width:220px; font-size:14px; color:var(--muted);}
   .skip b{display:block; color:var(--ink); font-size:15px;}
   .skip-btn{background:var(--forest); color:#fff; text-decoration:none; padding:10px 18px; border-radius:100px; font-weight:600; font-size:14px; white-space:nowrap;}
@@ -85,7 +85,7 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="/">
-      <span class="brand-mark"><svg width="28" height="28" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#7C9885" stroke-width="2.5"/><circle cx="20" cy="20" r="10" fill="none" stroke="#E8A33D" stroke-width="3"/></svg></span>
+      <span class="brand-mark"><svg width="28" height="28" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#8d879b" stroke-width="2.5"/><circle cx="20" cy="20" r="10" fill="none" stroke="#e07a5f" stroke-width="3"/></svg></span>
       Fit-Check
     </a>
     <a class="back" href="/">← Back to home</a>
@@ -373,7 +373,7 @@ var FOODS = [
   ['Water',0,0,15,0,'',1]
 ];
 (function(){
-  var COLORS = ['#234F38','#E8A33D','#D9694F','#7C9885','#4A6FA5','#9B6A9E'];
+  var COLORS = ['#1d1930','#e07a5f','#D9694F','#8d879b','#4A6FA5','#9B6A9E'];
   var MAX = 6;
   var peopleEl = document.getElementById('people');
   var tpl = document.getElementById('personTpl');

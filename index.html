@@ -266,10 +266,10 @@ function frame(now){
  if(toDay>0){sx=mix(W*.5,W*.14,ease(toDay));sy=mix(sy,H*.3,ease(toDay))}
  if(y>top('#day')){sx=mix(W*.14,W*.82,d);sy=H*.3-Math.sin(d*Math.PI)*H*.14}
  if(toEve>0){sx=mix(W*.82,W*.5,ease(toEve));sy=mix(sy,H*.72,ease(toEve))}
- if(toNight>0){sx=mix(W*.5,W*.86,ease(toNight));sy=mix(H*.72,H*.2,ease(toNight))}
+ if(toNight>0){sx=mix(W*.5,W*(W<700?.96:.86),ease(toNight));sy=mix(H*.72,H*.2,ease(toNight))}
  var sc=toNight>0?mix(1,.3,ease(toNight)):mix(1,.6,ease(toDay)*(1-toEve));
  sun.style.transform='translate('+(sx+mx*18)+'px,'+(sy+my*14)+'px) scale('+sc+')';
- sun.style.filter=toNight>.5?'saturate(.15) brightness(1.1) drop-shadow(0 0 50px rgba(220,240,220,.6))':'drop-shadow(0 0 70px rgba(255,190,90,.9))';
+ sun.style.filter=toNight>.5?'saturate(.15) brightness(1.1) drop-shadow(0 0 50px rgba(226,224,245,.6))':'drop-shadow(0 0 70px rgba(255,190,90,.9))';
  sun.style.opacity=(toEve>.5&&toNight<.3)?.3:(y>top('#day')-H*.4&&toEve<.3?.75:1);
  hills.forEach(function(h){var k=+h.dataset.d;h.style.transform='translate('+(mx*k*-.12)+'px,'+(toDay*k*2.2*(1-toEve)+(1-rise)*k)+'px)'});
  shownT=mix(shownT,TIMES[step],.16);var mins=Math.round(shownT);$('#clock').textContent=('0'+Math.floor(mins/60)).slice(-2)+':'+('0'+mins%60).slice(-2);

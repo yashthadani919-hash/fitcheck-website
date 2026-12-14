@@ -2,16 +2,16 @@
    Deliberately much smaller than the main index.html stylesheet — these are
    plain content pages, not the animated pitch-deck landing page. */
 :root{
-  --forest:#1B3A2B;
-  --pine:#234F38;
-  --sage:#7C9885;
-  --mist:#EDF2EC;
-  --paper:#F5F7F1;
-  --amber:#E8A33D;
+  --forest:#1d1930;
+  --pine:#1d1930;
+  --sage:#8d879b;
+  --mist:#faf7f4;
+  --paper:#faf7f4;
+  --amber:#e07a5f;
   --coral:#D9694F;
-  --ink:#16241B;
-  --line:#DCE5DE;
-  --muted:#5A6E60;
+  --ink:#141024;
+  --line:#faf7f4;
+  --muted:#6b6675;
   --maxw:760px;
 }
 *{box-sizing:border-box;}
