@@ -1,6 +1,5 @@
 /* Shared styles for the lightweight content pages (About / Contact / Privacy).
-   Deliberately much smaller than the main index.html stylesheet — these are
-   plain content pages, not the animated pitch-deck landing page. */
+   Same evening sky, type and buttons as the homepage, without its animation. */
 :root{
   --forest:#1d1930;
   --pine:#1d1930;
@@ -10,7 +9,7 @@
   --amber:#e07a5f;
   --coral:#D9694F;
   --ink:#141024;
-  --line:#faf7f4;
+  --line:#ece6df;
   --muted:#6b6675;
   --maxw:760px;
 }
@@ -24,14 +23,8 @@ body{
   line-height:1.6;
 }
 .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
-nav{border-bottom:1px solid var(--line); background:var(--paper);}
-nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px; max-width:1120px;}
-.brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:17px; color:var(--forest); text-decoration:none;}
-.brand-mark svg{display:block;}
-nav .back{font-size:13.5px; font-weight:500; color:var(--muted); text-decoration:none;}
-nav .back:hover{color:var(--forest);}
-main{padding:56px 0 80px;}
-h1{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(28px,5vw,42px); margin:0 0 10px; color:var(--forest); letter-spacing:-0.01em;}
+main{padding:28px 0 80px;}
+h1{font-family:'Fraunces',serif; font-weight:400; font-size:clamp(38px,6vw,68px); line-height:1.06; margin:0 0 16px; color:#f8f1e7; letter-spacing:-.03em;}
 .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--sage); font-weight:500; margin-bottom:10px; display:block;}
 main p{font-size:16px; color:var(--ink); margin:0 0 18px;}
 main .lead{font-size:18px; color:var(--muted); margin-bottom:32px;}
@@ -48,9 +41,29 @@ a.link:hover{text-decoration:underline;}
   display:inline-block; background:var(--forest); color:#fff; text-decoration:none;
   padding:13px 24px; border-radius:100px; font-weight:600; font-size:15px; margin-top:6px;
 }
-footer{border-top:1px solid var(--line); padding:28px 0; text-align:center;}
-footer .wrap{max-width:1120px;}
-footer p{font-size:12px; color:var(--muted); font-family:'IBM Plex Mono',monospace; letter-spacing:.04em; margin:0 0 8px;}
-footer .links{display:flex; gap:18px; justify-content:center; font-size:13px;}
-footer .links a{color:var(--muted); text-decoration:none;}
-footer .links a:hover{color:var(--forest);}
+
+/* evening sky on top of every page */
+.top{position:relative; color:#f8f1e7; padding:128px 0 210px; overflow:hidden;
+  background:linear-gradient(#141233 0,#33264f calc(100% - 330px),#5b3a62 calc(100% - 200px),#d4746a calc(100% - 95px),#f4b183 calc(100% - 20px));}
+.top::after{content:""; position:absolute; right:12%; bottom:22px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle,#fff6da 0 30%,#ffd57e 48%,#f3a640 69%,transparent 71%); filter:drop-shadow(0 0 40px rgba(255,190,90,.8));}
+.top .wrap{position:relative; z-index:2;}
+.top .eyebrow{color:#dfa06e;}
+.top .lead{font-size:19px; line-height:1.55; color:#f8f1e7; opacity:.9; margin:0; max-width:38em;}
+.hills{position:absolute; left:0; bottom:-1px; width:100%; height:120px; z-index:1; display:block;}
+.skybar{position:fixed; z-index:20; left:50%; top:16px; transform:translateX(-50%); width:min(1100px,calc(100% - 28px)); display:flex; align-items:center; gap:22px; padding:10px 12px 10px 22px; border-radius:99px; background:rgba(16,13,32,.82); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.14); font-size:14px; color:#f8f1e7;}
+.brand{display:flex; align-items:center; gap:10px; font:400 20px 'Fraunces',serif; color:#f8f1e7; text-decoration:none; letter-spacing:-.02em;}
+.skybar .brand{margin-right:auto;} .nl{color:inherit; text-decoration:none;}
+.try{display:inline-block; background:#f8f1e7; color:#171428; font-weight:600; text-decoration:none; border-radius:99px; padding:8px 18px;}
+.try:hover{box-shadow:0 0 0 6px rgba(251,244,228,.18);}
+a:focus-visible,button:focus-visible{outline:2px solid #dfa06e; outline-offset:3px;}
+/* legal cards */
+.cards{display:grid; grid-template-columns:1fr 1fr; gap:18px;} .cards .card{margin:0;}
+.cards h2{font:500 12px 'IBM Plex Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:#9a5a34; margin:0 0 14px;}
+.cards strong{display:block; font:400 24px 'Fraunces',serif; margin-bottom:6px;} .cards p{margin:0;}
+.cards a{display:block; color:var(--ink); margin-bottom:8px; overflow-wrap:anywhere;}
+/* invitation and footer */
+.ctab{text-align:center; color:#f8f1e7; padding:84px 24px 76px; background:linear-gradient(#251d3b,#141024);}
+.ctab h2{font:300 clamp(36px,5.4vw,64px)/1.05 'Fraunces',serif; letter-spacing:-.03em; margin:0 0 14px;} .ctab p{margin:0 0 26px; opacity:.8; font-size:16px;} .ctab .try{padding:15px 30px;}
+.ft{display:flex; flex-wrap:wrap; gap:22px 40px; justify-content:space-between; align-items:center; background:#141024; color:#f8f1e7; padding:34px max(24px,calc(50% - 550px)); border-top:1px solid rgba(248,241,231,.1);}
+.ft p{margin:6px 0 0; font-size:13px; opacity:.65;} .ft .links{display:flex; flex-wrap:wrap; gap:12px 22px; font-size:14px;} .ft .links a{color:inherit; opacity:.8; text-decoration:none;} .ft .links a:hover{opacity:1;}
+@media(max-width:600px){.top{padding:112px 0 180px;} .top::after{width:110px; height:110px; right:9%;} .nl{display:none;} .cards{grid-template-columns:1fr;}}

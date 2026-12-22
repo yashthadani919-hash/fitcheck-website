@@ -71,8 +71,8 @@ nav .btn{padding:8px 18px}
 #clock{font:300 clamp(54px,8vw,124px)/1 var(--s);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 #clock + div{font-size:13px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-top:8px}
 .stage{perspective:1600px}
-.phone{width:min(320px,31vh);aspect-ratio:600/1300;border-radius:44px;background:#100e1d;padding:9px;box-shadow:0 60px 110px -30px rgba(60,20,30,.6),0 0 0 1px rgba(255,255,255,.2) inset;will-change:transform}
-.screens{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden}
+.phone{width:min(320px,31vh);border-radius:44px;background:#100e1d;padding:9px;box-shadow:0 60px 110px -30px rgba(60,20,30,.6),0 0 0 1px rgba(255,255,255,.2) inset;will-change:transform}
+.screens{position:relative;width:100%;aspect-ratio:6/13;border-radius:36px;overflow:hidden}
 .screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(8%) scale(1.04);transition:opacity .25s,transform .4s cubic-bezier(.16,1,.3,1)}
 .screens img.on{opacity:1;transform:none}
 .caps{position:relative;height:220px}
@@ -102,7 +102,7 @@ nav .btn{padding:8px 18px}
 .gone .meal .bar i{width:var(--w)}
 .meal p{font-size:13px;opacity:.7}.meal .ok{margin-top:14px;font-size:13px;font-weight:600;color:#9a5a34}
 #shareNote{margin-top:3vh;font-size:18px;max-width:32em}
-#shareNote small{display:block;font-size:12px;opacity:.65;margin-top:8px}
+#shareNote small{display:block;font-size:13px;opacity:.9;margin-top:8px}
 #again{margin-top:12px;background:none;border:0;color:inherit;font:500 13px Inter;text-decoration:underline;cursor:pointer;opacity:.75}
 /* five cards */
 #features{text-align:center;gap:6vh}
@@ -123,6 +123,22 @@ nav .btn{padding:8px 18px}
 .back p{font-size:15px;margin-top:12px}
 .flip:focus .in{transform:rotateY(180deg)}
 @media(hover:hover){.flip:hover .in{transform:rotateY(180deg)}}
+/* ---- plan, do, show ---- */
+.ex{display:block;font-size:12px;opacity:.6;margin-top:10px}
+#more{text-align:center;gap:5vh}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,60px);width:min(1080px,100%)}
+.trio article{display:flex;flex-direction:column;align-items:center}
+.mini,.fan{height:min(400px,46vh);width:100%;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.mini img{width:min(240px,88%);height:auto;border-radius:30px 30px 0 0;border:7px solid #100e1d;border-bottom:0;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.fan{-webkit-mask-image:none;mask-image:none;overflow:visible;align-items:center}
+.fan img{width:min(170px,44%);height:auto;border-radius:16px;box-shadow:0 30px 50px -20px #000;flex:none}
+.fan img:nth-child(1){transform:translate(24%,3%) rotate(-9deg)}.fan img:nth-child(2){z-index:2;transform:scale(1.08)}.fan img:nth-child(3){transform:translate(-24%,3%) rotate(9deg)}
+.trio h3{font-size:clamp(26px,2.4vw,34px);margin-top:22px}.trio p{font-size:16px;opacity:.82;margin-top:10px;max-width:19em}
+/* ---- founder ---- */
+#story{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,90px);align-items:center;max-width:980px;margin:0 auto;padding:12vh 24px 4vh}
+#story h2{font-size:clamp(36px,4.6vw,64px);margin-bottom:26px}#story p{font-size:18px;opacity:.88;margin-bottom:14px}
+.who svg{display:block;width:clamp(180px,24vw,290px);height:auto}
+#story .sig{font:italic 300 34px/1.2 var(--s);opacity:1;margin:22px 0 0}.sig small{display:block;font:500 14px/1.6 Inter,sans-serif;opacity:.75;margin-top:6px}
 /* ---- film, faq, end ---- */
 #film{padding:14vh 0;text-align:center}
 #film video{display:block;margin:7vh auto 0;width:94vw;max-width:1500px;border-radius:28px;box-shadow:0 60px 120px -40px #000;transform:scale(var(--z,.62));will-change:transform}
@@ -142,12 +158,13 @@ footer{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:36px 
  #clock{font-size:42px}#clock+div{display:none}.phone{width:min(220px,23vh)}.times{margin-top:2vh;gap:5px}.times button{padding:8px 11px}
  .caps{height:130px;width:100%}.cap h3{font-size:30px}.cap p{margin:8px auto 0;font-size:16px}
  .table{height:380px}.meal{width:49%;padding:14px;border-radius:20px}.meal header{flex-direction:column;align-items:flex-start;gap:8px}.meal header b{font-size:19px}.meal .kc{font-size:38px}
+ #more{height:auto}.trio{grid-template-columns:1fr;gap:56px}.mini{height:400px}.fan{height:auto}.fan img{width:42%}#story{grid-template-columns:1fr;justify-items:center;text-align:center;padding-top:9vh}
  .deck{flex-direction:column;width:min(330px,100%)}.flip{aspect-ratio:4/3;flex:none}.seen .flip{transform:none}.flip{transform:translateY(40px)}
 }
 @media(min-width:861px){
  h2{font-size:clamp(38px,min(6.4vw,9.5vh),92px)}
  .hero{padding-top:max(90px,13vh)}.hero h1{font-size:clamp(52px,min(10vw,15vh),148px)}.hero p{margin:2vh 0 2.6vh;font-size:clamp(16px,2.4vh,20px);max-width:40em}.hero small{margin-top:1.4vh}
- .scene{height:100vh;min-height:620px}
+ .scene{height:100vh;min-height:620px}#more{height:auto;min-height:100vh}
  .table{height:clamp(300px,46vh,430px);min-height:0;margin-top:3vh}.meal{padding:clamp(14px,2.4vh,22px)}.meal .kc{margin:1.4vh 0 2px}.meal .bar{margin:1.4vh 0 6px}.meal .ok{margin-top:1.4vh}
  #shareNote{margin-top:1vh}#again{margin-top:6px}
  #features{gap:4vh}.deck{width:min(1180px,100%,140vh)}
@@ -174,9 +191,9 @@ footer{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:36px 
 <main>
 <section class="scene" id="day">
  <div class="dayrow">
-  <div><div id="clock">07:00</div><div>A day with Maya</div></div>
+  <div><div id="clock">07:00</div><div>A day with Maya</div><small class="ex">Real app screens, made-up person.</small></div>
   <div class="stage"><div class="phone" id="phone"><div class="screens">
-   <img class="on" src="/img/app-today.webp" alt="Today screen with a protein ring and a workout ring"><img src="/img/app-log.webp" alt="Logging a meal"><img src="/img/app-timeline.webp" alt="The day's meals"><img src="/img/app-coach.webp" alt="The coach screen"><img src="/img/app-activity.webp" alt="The week in numbers">
+   <img class="on" src="/img/app-today.webp?v=3" alt="Today at 7 in the morning, with the day's workout and meals planned"><img src="/img/app-log.webp?v=3" alt="Logging a meal by photo, voice, barcode or from a list"><img src="/img/app-timeline.webp?v=3" alt="Today in the evening: two meals and one workout done"><img src="/img/app-coach.webp?v=3" alt="The coach answers what to eat after a run"><img src="/img/app-activity.webp?v=3" alt="The week in numbers">
   </div></div></div>
   <div class="caps">
    <div class="cap on"><h3>Wake up knowing.</h3><p>What to eat and how to train today.</p></div>
@@ -192,10 +209,10 @@ footer{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:36px 
 <section class="scene" id="share">
  <h2>Cook once.<br><i>Two goals.</i></h2>
  <div class="table"><div class="half l"></div><div class="half r"></div>
-  <div class="meal l"><header><div class="pic"></div><div><b>Maya</b><span>Losing fat</span></div></header><div class="kc"><span id="k1">0</span><small>kcal</small></div><p>Tuna, chickpea and egg salad · 38 g protein</p><div class="bar"><i style="--w:34%"></i></div><p>of 1,800 kcal today</p><div class="ok">✓ Added to Maya's day</div></div>
-  <div class="meal r"><header><div class="pic"></div><div><b>Leo</b><span>Gaining weight</span></div></header><div class="kc"><span id="k2">0</span><small>kcal</small></div><p>Tuna, chickpea and egg salad · 38 g protein</p><div class="bar"><i style="--w:23%"></i></div><p>of 2,700 kcal today</p><div class="ok">✓ Added to Leo's day</div></div>
+  <div class="meal l"><header><div class="pic"></div><div><b>Maya</b><span>Losing fat</span></div></header><div class="kc"><span id="k1">0</span><small>kcal</small></div><p>Smaller plate · 31 g protein</p><div class="bar"><i style="--w:28%"></i></div><p>of 1,800 kcal today</p><div class="ok">✓ Added to Maya's day</div></div>
+  <div class="meal r"><header><div class="pic"></div><div><b>Leo</b><span>Gaining weight</span></div></header><div class="kc"><span id="k2">0</span><small>kcal</small></div><p>Bigger plate · 45 g protein</p><div class="bar"><i style="--w:27%"></i></div><p>of 2,700 kcal today</p><div class="ok">✓ Added to Leo's day</div></div>
  </div>
- <p id="shareNote">One photo of dinner. Two meals tracked.<small>Illustration with example numbers, split evenly. Anyone with your household code can see and change its data.</small></p>
+ <p id="shareNote">One tuna and chickpea salad, two different plates.<small>Example numbers. The app starts with an even split, and you tell it who ate more. Anyone with your household code can see and change its data.</small></p>
  <button type="button" id="again">Play again</button>
 </section>
 
@@ -204,14 +221,31 @@ footer{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:36px 
  <div class="deck">
   <article class="flip" tabindex="0" style="--n:0;--k:-2;--a:2"><div class="in"><div class="face"><div class="vis"><div class="thumb"></div><div><span class="big">640</span> <em>kcal from one photo</em></div></div><h3>Food</h3></div><div class="face back"><h3>Food</h3><p>Photo, voice, barcode or label. Built for home-cooked plates.</p></div></div></article>
   <article class="flip" tabindex="0" style="--n:1;--k:-1;--a:1"><div class="in"><div class="face"><div class="vis"><div class="bars"><i class="y" style="--h:70%"></i><i style="--h:18%"></i><i class="y" style="--h:52%"></i><i style="--h:18%"></i><i class="y" style="--h:92%"></i><i style="--h:18%"></i><i style="--h:18%"></i></div><em>3 of 3 workouts this week</em></div><h3>Workouts</h3></div><div class="face back"><h3>Workouts</h3><p>Follow a plan, build your own or log a session in seconds.</p></div></div></article>
-  <article class="flip" tabindex="0" style="--n:2;--k:0;--a:0"><div class="in"><div class="face"><div class="vis"><div><div class="big">6,400</div><em>steps today</em></div><svg viewBox="0 0 160 50" fill="none"><path d="M2 12 28 17 54 14 80 24 106 22 132 34 158 38" stroke="#dfa06e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>68.4 kg, weight trend</em></div><h3>Health tracking</h3></div><div class="face back"><h3>Health tracking</h3><p>Weight, steps and workouts in one place. Apple Health syncs through the free Health Auto Export app.</p></div></div></article>
+  <article class="flip" tabindex="0" style="--n:2;--k:0;--a:0"><div class="in"><div class="face"><div class="vis"><div><div class="big">6,400</div><em>steps today</em></div><svg viewBox="0 0 160 50" fill="none"><path d="M2 12 28 17 54 14 80 24 106 22 132 34 158 38" stroke="#dfa06e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>68.4 kg, weight trend</em></div><h3>Health tracking</h3></div><div class="face back"><h3>Health tracking</h3><p>Weight, steps and workouts in one place. Garmin connects directly, Apple Health through the free Health Auto Export app.</p></div></div></article>
   <article class="flip" tabindex="0" style="--n:3;--k:1;--a:1"><div class="in"><div class="face"><div class="vis"><div class="ringpair"><svg viewBox="0 0 60 60" fill="none" stroke-linecap="round"><circle cx="30" cy="30" r="24" stroke="rgba(248,241,231,.14)" stroke-width="6"/><circle cx="30" cy="30" r="24" stroke="#f0bf92" stroke-width="6" stroke-dasharray="104 151" transform="rotate(-90 30 30)"/></svg><svg viewBox="0 0 60 60" fill="none" stroke-linecap="round"><circle cx="30" cy="30" r="24" stroke="rgba(248,241,231,.14)" stroke-width="6"/><circle cx="30" cy="30" r="24" stroke="#c9736b" stroke-width="6" stroke-dasharray="72 151" transform="rotate(-90 30 30)"/></svg></div><em style="text-align:center">Maya and Leo, one dinner</em></div><h3>Household</h3></div><div class="face back"><h3>Household</h3><p>One shared meal, split per person. Adjust it if someone ate more.</p></div></div></article>
   <article class="flip" tabindex="0" style="--n:4;--k:2;--a:2"><div class="in"><div class="face"><div class="vis"><div class="msg me">Push or rest tomorrow?</div><div class="msg">You trained hard today. Keep it easy: a brisk walk.</div></div><h3>Coach</h3></div><div class="face back"><h3>Coach</h3><p>Looks at food and training together and tells you what is next.</p></div></div></article>
  </div>
 </section>
 
+<section class="scene" id="more">
+ <h2>Plan it. Do it. <i>Show it.</i></h2>
+ <div class="trio">
+  <article><div class="mini"><img src="/img/app-plan.webp" width="720" height="1560" loading="lazy" alt="A week planned in the app, with today's workout on top"></div><h3>Plan it</h3><p>Workouts and meals for the week, made for your goal. Swap anything.</p></article>
+  <article><div class="mini"><img src="/img/app-gym.webp" width="720" height="1560" loading="lazy" alt="A live workout with sets, weights and reps to tick off"></div><h3>Do it</h3><p>Tick off sets with a rest timer. Wear a Garmin? Workouts come in on their own.</p></article>
+  <article><div class="fan"><img src="/img/card-receipt.webp" width="540" height="960" loading="lazy" alt="Share card that lists the day's meals and run like a receipt"><img src="/img/card-bib.webp" width="540" height="960" loading="lazy" alt="Share card with 5.2 kilometres as a race number"><img src="/img/card-vinyl.webp" width="540" height="960" loading="lazy" alt="Share card with a run drawn as a vinyl record"></div><h3>Show it</h3><p>Turn a day of meals or a run into a card worth posting.</p></article>
+ </div>
+</section>
+
 <section id="film"><h2>Forty seconds.</h2>
  <video src="/video/fitcheck-promo.mp4" poster="/video/fitcheck-promo-poster.jpg" controls playsinline preload="none"></video>
+</section>
+
+<section id="story">
+ <div class="who" aria-hidden="true"><svg viewBox="-150 -150 300 300"><g fill="none"><circle r="140" stroke="rgba(248,241,231,.16)" stroke-width="13"/><circle r="140" stroke="#fbf1e1" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100" transform="rotate(-90)"/><circle r="119" stroke="rgba(248,241,231,.16)" stroke-width="13"/><circle r="119" stroke="#dfa06e" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="64 100" transform="rotate(-90)"/></g><circle r="100" fill="#fbf1e1"/><path fill="#eccbb0" d="M48.7 -87.3A104 104 0 0 1 -51.2 85.9A100 100 0 1 0 48.7 -87.3Z"/><path d="M42.1 -90.7A101 101 0 0 1 -57.5 81.8" fill="none" stroke="#d0674f" stroke-width="1" opacity=".3"/><path d="M44.8 -89.4A101 101 0 0 1 -55.0 83.5" fill="none" stroke="#d0674f" stroke-width="1" opacity=".3"/><path d="M47.9 -87.8A101 101 0 0 1 -52.1 85.4" fill="none" stroke="#d0674f" stroke-width="1" opacity=".3"/><path d="M51.6 -85.7A101 101 0 0 1 -48.3 87.5" fill="none" stroke="#d0674f" stroke-width="1" opacity=".3"/><path d="M57.2 -82.0A101 101 0 0 1 -42.4 90.6" fill="none" stroke="#d0674f" stroke-width="1" opacity=".3"/><g class="mascot-face" fill="none" stroke="#1a1738" stroke-linecap="round" stroke-linejoin="round"><path d="M-49-2Q-34 12 -19-2" stroke-width="5"/><path d="M-47 1l-6 5" stroke-width="3.4"/><path d="M19-2Q34 12 49-2" stroke-width="5"/><path d="M47 1l6 5" stroke-width="3.4"/><path d="M-13 31Q0 41 13 31" stroke-width="4.6"/></g></svg></div>
+ <div><h2>Why I<br><i>built this.</i></h2>
+ <p>My partner and I cook and eat together. I'm losing fat, she's gaining weight. Every app we tried assumed one person, one goal, one plate.</p>
+ <p>So I started building the one we needed, in Berlin. It's early, we use it at home, and I read every message you send.</p>
+ <p class="sig">Yash<small>Founder of Fit-Check · <a href="/about.html">My story</a> · <a href="mailto:hello@fitcheckcoach.com">Write to me</a></small></p></div>
 </section>
 
 <section id="faq"><h2>Before you ask.</h2>
@@ -239,13 +273,13 @@ var cl=function(v){return Math.max(0,Math.min(1,v))},mix=function(a,b,t){return 
 var sky=$$('#sky i'),sun=$('#sun'),hills=$$('.hill'),stars=$('#stars'),phone=$('#phone'),imgs=$$('.screens img'),caps=$$('.cap'),film=$('#film video'),btns=$$('.times button');
 var TIMES=[420,750,1080,1170,1260],step=0,shownT=420,dayT=0,dayTimer=null;
 function setStep(i){step=i;[imgs,caps,btns].forEach(function(g){g.forEach(function(e,n){e.classList.toggle('on',n===i)})})}
-function play(){clearInterval(dayTimer);if(!still)dayTimer=setInterval(function(){setStep((step+1)%5)},1000)}
+function play(){clearInterval(dayTimer);if(!still)dayTimer=setInterval(function(){setStep((step+1)%5)},4000)}
 btns.forEach(function(b,i){b.addEventListener('click',function(){setStep(i);play()})});
 new IntersectionObserver(function(e){if(e[0].isIntersecting)play();else clearInterval(dayTimer)},{threshold:.4}).observe($('#day'));
 var table=$('#share'),timers=[];
 function count(el,to){var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 function split(){timers.forEach(clearTimeout);table.classList.remove('go','gone');$('#k1').textContent=$('#k2').textContent=0;
- timers=[setTimeout(function(){table.classList.add('go')},still?0:600),setTimeout(function(){table.classList.add('gone');count($('#k1'),620);count($('#k2'),620)},still?0:1800)]}
+ timers=[setTimeout(function(){table.classList.add('go')},still?0:600),setTimeout(function(){table.classList.add('gone');count($('#k1'),500);count($('#k2'),740)},still?0:1800)]}
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){split();o.disconnect()}},{threshold:.55}).observe(table);
 $('#again').addEventListener('click',split);
 new IntersectionObserver(function(e){if(e[0].isIntersecting)$('#features').classList.add('seen')},{threshold:.25}).observe($('#features'));
