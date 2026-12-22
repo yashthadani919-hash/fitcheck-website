@@ -6,7 +6,8 @@
 - Meal logging by photo, description, barcode, nutrition label, Siri or Alexa. Estimates are not medical advice.
 - Workout logging by hand, workout and meal plans, and a coach.
 - Shared meals logged once, split evenly by default and adjustable.
-- Apple Health sync through the free Health Auto Export app. Direct watch connections are not live yet.
+- Garmin sync (connect it in Settings) and Apple Health sync through the free Health Auto Export app. Other watches can't connect directly yet.
+- Accounts are optional: sign in with Google or use the app as a guest.
 
 ## Links
 - Homepage: https://fitcheckcoach.com/

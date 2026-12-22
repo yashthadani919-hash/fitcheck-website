@@ -9,7 +9,7 @@ const MARKDOWN = {
 
 Know how to eat and train today.
 
-Log meals and workouts in one place, plan your week and ask your coach what is next. For one person or a household: a shared meal is logged once, starts as an even split that can be adjusted, and counts toward each person's own goal. Free in early access, opens in a browser. Apple Health syncs through the free Health Auto Export app; direct watch connections are not live yet.
+Log meals and workouts in one place, plan your week and ask your coach what is next. For one person or a household: a shared meal is logged once, starts as an even split that can be adjusted, and counts toward each person's own goal. Free in early access, opens in a browser. Garmin connects directly in Settings; Apple Health syncs through the free Health Auto Export app. No account needed.
 
 ## Key pages
 - About: https://fitcheckcoach.com/about.html
@@ -36,7 +36,7 @@ Fit-Check is built solo, out of Berlin — replies may take a day or two.
 `,
   '/privacy.html': `# Privacy, in plain English
 
-Last updated 8 December 2026.
+Last updated 22 December 2026.
 
 - **The app asks before it first uses AI** on each device, and you can turn AI off in Settings. This doesn't affect Siri or Alexa.
 - **When you analyze a meal**, your photo or description, answers and portion note go through our server to Anthropic (the company behind Claude). We also send who ate, your region, saved kitchen items, and the names, goals and daily targets of everyone in your setup. Nutrition-label photos go the same way, without those details. We don't save the photos.
@@ -46,6 +46,7 @@ Last updated 8 December 2026.
 - **When you search for packaged food**, your search words or barcode go through our server to Open Food Facts. Searches by name may also include your country.
 - **If backup is off and you don't share a household**, your profile and log are saved on this device only, not on our server. Data is still sent when you use the features listed here.
 - **If you turn on backup (the app asks when you sign up, and it's on unless you untick it) or create or join a shared household**, we save everyone's profiles, regions, meals, workouts, weights, steps, kitchen items and week plans (planned workouts and meals, finished plan workouts and shopping ticks) using our hosting and database providers (Render and Neon). Anyone with the code can see and change this data. Leaving disconnects this device but doesn't delete the shared data. Email us to ask for it to be deleted. Turning off backup in Settings deletes it from our server.
+- **If you sign in with Google (optional)**, we save your email address and link it to your backup, so you can open your log on another phone. We ask Google only for your email address, and Google knows that you signed in to Fit-Check. You can sign out or delete your account in Settings, which removes your email from our server. Your log stays until you also turn off backup. Guests don't need an account.
 - **If you connect Siri, Alexa or Apple Health**, Apple or Amazon handles what you say. Meals you log by voice go through our server to Anthropic with the meal details listed above. Synced workouts, weight and steps are saved in your shared household. Apps you use to send this data, such as Health Auto Export, have their own privacy policies.
 - **If you use the Android app and connect Health Connect**, Fit-Check reads your workouts, steps and weight from Health Connect, where apps like Samsung Health, Fitbit, Polar and Strava share their data. It reads them only when you open the app and saves them in your shared household, like Apple Health data. You can remove Fit-Check's access in Health Connect at any time.
 - **If you turn on reminders**, we save your name, notification details, time zone, logging status and remaining calories and protein. We use your browser's notification service to send reminders. Turning reminders off asks our server to delete this data.
