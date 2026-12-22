@@ -20,9 +20,9 @@ Log meals and workouts in one place, plan your week and ask your coach what is n
 `,
   '/about.html': `# About Fit-Check
 
-Fit-Check is built by a solo, non-technical founder based in Berlin, dogfooding it with his own household — a couple who cook together but have different body-composition goals (one losing fat, one gaining weight).
+Fit-Check is built by Yash, a solo, non-technical founder based in Berlin. What you eat affects how you train, and how you train affects what you should eat, so the app treats both as equally important.
 
-Most nutrition apps assume one person, one goal, one plate. Fit-Check logs a shared meal once and gives each person their own share. It has grown into an app for food and training together, for one person or a household.
+It brings meal and workout logging, weekly plans and a coach together. It works for one person, and for families, flatmates or friends who eat together: a shared meal is logged once and each person gets their own share.
 
 It's an early, actively-developed product, being built in the open.
 
@@ -54,7 +54,7 @@ Last updated 22 December 2026.
 - **If you send feedback**, we save your message, any screenshot you add, the email you give for a reply, the screen you were on, your type of phone and the app version. We send it to the Fit-Check team by email (through Resend) and Telegram. Your household code and logs are not included.
 - **Usage counts in the app:** the app counts what's used, like "a meal was logged by photo on day 3" or "the coach was asked", with Umami, which doesn't use cookies. We never send names, foods, weights, calories or other health numbers to it. Umami can see technical details such as your IP address, like any website.
 - **When the app loads**, our hosting provider and Google Fonts can see technical details such as your IP address.
-- **When you visit this website**, our hosting provider (Netlify), Google Fonts and our visitor counter (Umami) can see technical details such as your IP address. Umami doesn't use cookies. We use it to see page views, which site people came from and button clicks. These reports don't show us your name.
+- **When you visit this website**, our hosting provider (Netlify) and our visitor counter (Umami) can see technical details such as your IP address. Umami doesn't use cookies. We use it to see page views, which site people came from and button clicks. These reports don't show us your name.
 - We don't sell your data or show ads.
 
 ## AI transparency statement
